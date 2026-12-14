@@ -166,7 +166,7 @@ function _parseStats(inputItems, type) {
             f: `${productionBuilding[productionBuildingField]}${character[productionBuildingType]}`,
 						character
           });
-        }
+        } else {
 
         // unlock Values
         unlockValues.time = formatUnlockTime(
@@ -176,13 +176,17 @@ function _parseStats(inputItems, type) {
           _build.BuildTimeS
         );
         unlockValues.cost = _build.BuildCost;
+                unlockValues.hall = _build.TownHallLevel;
+                unlockValues.buildingLevel = _build.BuildingLevel;
+        }
         const _buildLvl1 = RAW_BUILDINGS.find(
           (build) => build.ExportName === `${productionBuilding[productionBuildingField]}1`
         );
+              if (_buildLvl1) {
         unlockValues.resource = getResourceName(_buildLvl1.BuildResource);
         unlockValues.building = getTextValue(_buildLvl1.TID);
-        unlockValues.hall = _build.TownHallLevel || _buildLvl1.TownHallLevel;
-        unlockValues.buildingLevel = _build.BuildingLevel || _buildLvl1.BuildingLevel;
+        unlockValues.hall = _build?.TownHallLevel || _buildLvl1.TownHallLevel;
+        unlockValues.buildingLevel = _build?.BuildingLevel || _buildLvl1.BuildingLevel;
         // console.log(unlockValues);
       }
 
@@ -193,10 +197,12 @@ function _parseStats(inputItems, type) {
           (build) =>
             build.ExportName === `${labBuilding[labBuildName]}${character.LaboratoryLevel || 1}`
         );
-        const labThRequirement = building.TownHallLevel;
-        hallLevel = unlockValues.hall
-          ? Math.max(unlockValues.hall, hallLevel)
-          : Math.max(hallLevel, labThRequirement);
+              const labThRequirement = building?.TownHallLevel;
+              if (labThRequirement !== undefined) {
+                      hallLevel = unlockValues.hall
+                              ? Math.max(unlockValues.hall, hallLevel)
+                              : Math.max(hallLevel, labThRequirement);
+              }
       }
 
       if (!isNaN(character.RequiredBlacksmithLevel)) {
@@ -206,10 +212,13 @@ function _parseStats(inputItems, type) {
             build.BuildingLevel === buildingLevel &&
             build.ExportName.includes(`${productionBuilding['Blacksmith']}`)
           );
-        }).TownHallLevel;
-        hallLevel = unlockValues.hall
-          ? Math.max(unlockValues.hall, hallLevel)
-          : Math.max(hallLevel, blRequirement);
+        })?.TownHallLevel;
+              if (blRequirement !== undefined) {
+                      hallLevel = unlockValues.hall
+                              ? Math.max(unlockValues.hall, hallLevel)
+                              : Math.max(hallLevel, blRequirement);
+        }
+      }
       }
     }
 
@@ -328,6 +337,7 @@ const productionBuilding = {
   'Dark Elixir Barrack': 'darkBarracks_lvl',
   'Barrack2': 'adv_training_camp_lvl',
   'BB Barracks': 'adv_training_camp_lvl',
+  'Squad Barracks': 'barracks_lvl',
 
   'SiegeWorkshop': 'siegeWorkshop_lvl',
   'Siege Workshop': 'siegeWorkshop_lvl',
