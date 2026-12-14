@@ -102,7 +102,7 @@
     ]
   },
   {
-    "name": "TID_GEAR_PIERCING_ARROW",
+    "name": "TID_GEAR_GIANT_ARROW",
     "seasonal": [
       "Archer Queen"
     ]
@@ -243,6 +243,30 @@
     "name": "TID_GEAR_TITLE_ELECTRO_ATTACK",
     "seasonal": [
       "Dragon Duke"
+    ]
+  },
+  {
+    "name": "TID_GEAR_DRAGON_REFLECTOR",
+    "seasonal": [
+      "Dragon Duke"
+    ]
+  },
+  {
+    "name": "TID_GEAR_TITLE_COSMIC_PORTAL",
+    "seasonal": [
+      "Minion Prince"
+    ]
+  },
+  {
+    "name": "TID_GEAR_TITLE_SHIELD_BROOCH",
+    "seasonal": [
+      "Royal Champion"
+    ]
+  },
+  {
+    "name": "TID_GEAR_TITLE_BLIZZARD_AXE",
+    "seasonal": [
+      "Barbarian King"
     ]
   }
 ]
